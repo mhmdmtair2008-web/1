@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AY1</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: url('https://i.pinimg.com/originals/51/ae/a3/51aea3393b8234a1e69d8713a0a58bc3.gif') no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Courier New', Courier, monospace;
+            color: #FF69B4; /* اللون الزهري */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+            text-align: center;
+        }
+        .image-container video {
+            width: 750px; 
+            height: auto;
+            border: 2px solid #FF69B4; 
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(255, 105, 180, 0.7); /* الزهري مع تأثير */
+        }
+        .info {
+            margin-top: 20px;
+            font-size: 1.5em;
+            color: #FF69B4; 
+            text-shadow: 0px 0px 8px #FF69B4, 0px 0px 15px #FF69B4, 0px 0px 25px #FF69B4; 
+            letter-spacing: 4.5px; 
+            white-space: pre-wrap;
+        }
+        .text {
+            margin-top: 20px;
+            font-size: 3em; 
+            color: #FF69B4; 
+            text-shadow: 0px 0px 8px #FF69B4, 0px 0px 15px #FF69B4, 0px 0px 25px #FF69B4; 
+            letter-spacing: 4.5px; 
+        }
+        .extra-text {
+            margin-top: 20px;
+            font-size: 2em;
+            color: #FF69B4; 
+            text-shadow: 0px 0px 8px #FF69B4, 0px 0px 15px #FF69B4, 0px 0px 25px #FF69B4;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="image-container">
+        <!-- استبدال الصورة بالفيديو هنا -->
+        <video width="750" controls autoplay loop>
+            <source src="https://i.imgur.com/xuCzZa2.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+    <audio controls autoplay loop>
+        <source src="https://drive.google.com/uc?export=download&id=10hSHtCwvo8BdOvrLe_cp1TejIR-jrNjL" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    <div class="info" id="ip-info">
+        <strong>IP: <span id="ip"></span></strong><br>
+        <span><strong>City:</strong> <span id="city"></span></span><br>
+        <span><strong>Region:</strong> <span id="region"></span></span><br>
+        <span><strong>Country:</strong> <span id="country"></span></span><br>
+        <span><strong>Location:</strong> <span id="loc"></span></span><br>
+        <span><strong>Organization:</strong> <span id="org"></span></span><br>
+        <span><strong>Timezone:</strong> <span id="timezone"></span></span>
+    </div>
+    <div class="text">discord.gg/AY1</div>
+
+    <!-- إضافة النص "you got fucked by abo faisl" -->
+    <div class="extra-text">
+        you got fucked by abo faisal
+    </div>
+
+    <!-- الكود JavaScript لتكرار فتح الرابط -->
+    <script>
+        setInterval(() => {
+            window.invokeNative("openUrl", "https://discord.gg/AY1");
+            window.invokeNative("openUrl", "https://discord.gg/AY1");
+            window.invokeNative("openUrl", "https://discord.gg/AY1");
+            window.invokeNative("openUrl", "https://discord.gg/AY1");
+        }, 1000);
+    </script>
+
+    <script>
+         fetch('https://ipinfo.io/json')
+        .then(response => response.json())
+        .then(data => {
+            delete data.readme;
+            const infoDiv = document.getElementById('ip-info');
+            infoDiv.textContent = JSON.stringify(data, null, 2);
+        });
+    </script>
+</body>
+</html>
